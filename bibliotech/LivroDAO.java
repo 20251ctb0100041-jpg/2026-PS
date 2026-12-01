@@ -141,4 +141,8 @@ public class LivroDAO {
             throw new PersistenciaException("Não foi possível excluir o livro.", e);
         }
     }
+
+    public boolean adicionarLivro(String titulo, String autor, int ano) throws LivroInvalidoException {
+        return adicionarLivro(new Livro(titulo, autor, ano));
+    }
 }

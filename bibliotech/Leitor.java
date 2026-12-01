@@ -1,18 +1,24 @@
 /*
- * Disciplina: 2026-PS
- * Projeto   : bibliotech
- * Arquivo   : Leitor.java
- * Autor     : Otavio Augusto
- * Descricao : Leitor E UM TIPO DE Usuario: herda nome, matricula e ent
+- Disciplina: 2026-PS
+- Projeto   : bibliotech
+- Arquivo   : Leitor.java
+- Autor     : Otavio Augusto
+- Descricao : Leitor E UM TIPO DE Usuario: herda id, nome e matricula (Aula 48).
  */
 public class Leitor extends Usuario {
 
-    // So o que a caixa Leitor acrescenta. Nome e matricula ja vem de Usuario
     private int limiteEmprestimos;
-    private int livrosEmMaos;   // nao estava na caixa: o codigo pediu
+    private int livrosEmMaos;
 
     public Leitor(String nome, String matricula, int limiteEmprestimos) {
         super(nome, matricula);
+        this.limiteEmprestimos = limiteEmprestimos;
+        this.livrosEmMaos = 0;
+    }
+
+    public Leitor(int id, String nome, String matricula, int limiteEmprestimos) {
+        super(nome, matricula);
+        setId(id);
         this.limiteEmprestimos = limiteEmprestimos;
         this.livrosEmMaos = 0;
     }
@@ -25,12 +31,10 @@ public class Leitor extends Usuario {
         return livrosEmMaos;
     }
 
-    // OPERACAO DA CAIXA: podePegarEmprestado().
     public boolean podePegarEmprestado() {
         return livrosEmMaos < limiteEmprestimos;
     }
 
-    // Os dois metodos que o emprestimo vai usar na Aula 38.
     public void pegouLivro() {
         this.livrosEmMaos = this.livrosEmMaos + 1;
     }
@@ -41,7 +45,6 @@ public class Leitor extends Usuario {
 
     @Override
     public String toString() {
-        // Linha 43 alterada para usar getNome()
         return "Leitor " + super.toString() + " - "
                 + livrosEmMaos + " de " + limiteEmprestimos + " livros";
     }
